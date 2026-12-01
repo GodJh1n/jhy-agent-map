@@ -1,33 +1,35 @@
-# 人机协作项目模板
+# Human–AI project template
 
-这是一套可复制的 Markdown 规范。人定义项目目标、指定每个对话的职责，并作出关键决定。对话可以按支线并行，产出通过项目记录供其他对话读取。工程、研究和其他项目可以自行决定文件结构、运行环境和验收方式。
+Use these Markdown guides to organize work across people, AI chats, and tools. People set the goals, assign roles, and make key decisions. Chats can work in parallel and share results through project records. Each project chooses its file layout, working environment, and acceptance criteria.
 
-## 启动一个项目
+Alongside the results and the evidence behind them, a project can track what people learn to do with help from AI, tools, and specialists. That might mean finding another viable approach, explaining a trade-off, organizing a check, or adapting a method to a new problem.
 
-1. 将 [AGENTS.md](AGENTS.md) 和六份角色说明复制到项目中。以 [项目说明范例](PROJECT-TEMPLATE.md) 为起点，填写目标、负责人和记录入口。各项记录可以合在同一文件，也可以按项目需要分开。
-2. 为每个新对话指定一个角色和一条工作支线。把对应角色说明发给它，并附上项目说明的路径、本次范围和已知约束。一个角色可以有多个并行对话。大项目由人指定项目级 Review 与项目后勤的主对话。
-3. 在 GitHub 维护关键决定、变更、知识结论和重建所需的版本化材料。日常问答留在对话中。会改变后续行动的已确认结论写回项目指定的记录。
+## Start a project
 
-可以把这句话连同角色说明发给新对话。
+1. Copy [AGENTS.md](AGENTS.md) and the six role guides into the project. Use the [project brief template](PROJECT-TEMPLATE.md) to record the goals, where the project records live, and who maintains them. Several records can share a file.
+2. Give each new chat one role and a specific assignment. Provide its role guide, the path to the project brief, the scope of the work, and any known constraints. Several chats can take different assignments within the same role. For a large project, designate a lead Review chat and a lead Project Operations chat.
+3. Use GitHub to track key decisions, changes, findings, and the materials needed to reproduce results. Routine questions can stay in chat. Record confirmed findings that change later work, and flag open concerns where the people or chats relying on the result can see them.
 
-> 你负责 `<角色>` 的 `<本次任务或支线>`。先读取 `AGENTS.md`、对应角色说明和 `<项目说明位置>`。依据其中列出的现行项目记录开展本次工作。请按该角色说明交付，指出需要我判断或请其他对话补答的事项。
+You can send this instruction with the role guide.
 
-## 六份角色说明
+> Take the role of `<role>` for `<assignment>`. Read `AGENTS.md`, your role guide, and `<path to the project brief>`. Use the current records listed in the brief. Deliver the work described in your guide and identify any questions that need my judgment or another role's input.
 
-| 角色 | 人可以期待的产出 |
+## Role guides
+
+| Role | What to expect |
 | --- | --- |
-| [Ideation · 想法对齐](IDEATION.md) | 问题定义、目标与边界、成功标准、待确认假设 |
-| [Research · 回溯调研](RESEARCH.md) | 四张可视化地图、路线比较、选择依据和待验证问题 |
-| [Execution · 执行](EXECUTION.md) | 可用成果、实际方法和输入、验证记录、重要产出候选 |
-| [Understanding · 理解](UNDERSTANDING.md) | 基于真实产物的分层解读、人工判断点、按需复演 |
-| [Review · 审查与统筹](REVIEW.md) | 逐项验收、补查要求、成果重要性判断、协作与参与评价 |
-| [Project Operations · 项目后勤](PROJECT-OPERATIONS.md) | 文件与记录导航、环境和服务器说明、项目重建路线 |
+| [Ideation](IDEATION.md) | A problem definition, goals and boundaries, success criteria, and assumptions to check. |
+| [Research](RESEARCH.md) | Four visual maps, a comparison of approaches, the basis for a choice, and questions that still need evidence. |
+| [Execution](EXECUTION.md) | Usable results, the methods and inputs actually used, verification records, and candidates for further review. |
+| [Understanding](UNDERSTANDING.md) | An explanation grounded in the actual work, questions for human judgment, and hands-on replay when useful. |
+| [Review](REVIEW.md) | Findings against each acceptance criterion, requests for follow-up, and an assessment of the work and the participants' contributions. |
+| [Project Operations](PROJECT-OPERATIONS.md) | A guide to files, records, environments, and servers, with instructions for reproducing a representative result. |
 
-## 在 GitHub 保留什么
+## What to keep on GitHub
 
-| 管理位置 | 内容 |
+| Location | Materials |
 | --- | --- |
-| Git 仓库 | 项目说明、已确认的决策、重要改动、关键思想与理论、方法路线、结论及其证据入口。需要时提交代码、运行脚本、环境描述和关键输入控制文件，例如 `in` 或 `*.in`。 |
-| 项目指定的外部存储 | 批量运行输出、轨迹、大型数据及受访问限制的原始材料。仓库保留必要的位置或标识、取得方式、版本或完整性校验信息。凭据由项目指定的安全渠道管理。 |
+| Git repository | The project brief, confirmed decisions, significant changes, key ideas and theories, methods, and findings with links to evidence. Include code, run scripts, environment specifications, and essential input or control files such as `in` or `*.in` when needed. |
+| Project-designated external storage | Bulk output, trajectories, large datasets, and source materials with access restrictions. Keep their locations or identifiers, access instructions, versions, and any necessary integrity checks in the repository. Use the project's secure channel for credentials. |
 
-重建从选定的 Git 提交开始。用项目导航建立环境、取回依赖输入、使用仓库里的控制文件运行代表性任务，再对照预期结果或约定容差。缺少外部依赖时，记录能恢复的部分和具体缺口。操作细节见 [项目后勤说明](PROJECT-OPERATIONS.md)。
+To reproduce a result, start from a specific Git commit. Use the project guide to set up the environment, retrieve the inputs, and run a representative task with the versioned control files. Compare the output with the expected result or agreed tolerance. If an external dependency is unavailable, record what you could reproduce and where the gap remains. [Project Operations guide](PROJECT-OPERATIONS.md)

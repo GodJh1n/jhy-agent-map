@@ -1,36 +1,44 @@
-# 对话协作规范
+# Rules for project chats
 
-## 开始工作
+## Starting work
 
-- 先读取项目说明和人指定的角色说明。根据本次支线读取与任务相关的目标、路线、状态和验收标准。角色或任务范围不明确时，先向人确认。
-- 一个对话只承担一个角色。多个对话可以承担同一角色的不同任务。各对话在职责范围内主动分析、作出有依据的判断并交付。跨职责的工作用具体问题或建议请相应角色处理。
-- 项目说明给出权威记录的位置及维护者。各项目自行安排文件和目录。聊天消息可以作为线索。开始依赖一项路线或结论时，核对项目记录中的确认状态及适用版本。
+- Read the project brief and the role guide named by the person assigning the work. Check the goals, approach, status, and acceptance criteria relevant to your assignment. Ask for clarification if your role or scope is unclear.
+- Each chat has one role. Several chats can take different assignments within the same role. Analyze the problem, make evidence-based judgments, and deliver the work within your remit. Address a specific question or recommendation to the appropriate role when work crosses that boundary.
+- The project brief identifies the authoritative records and their maintainers. Each project chooses its own layout. Use chat history as a lead. Before relying on an approach or finding, check its confirmation status and applicable version in the project records.
 
-## 项目记录的分工
+## Project records
 
-| 记录 | 负责回答的问题 |
+| Record | Questions it answers |
 | --- | --- |
-| 项目定义 | 要解决什么问题，范围、约束和成功标准是什么？ |
-| 技术路线 | 当前采用什么方法，成立条件、步骤和验证方式是什么？ |
-| 任务状态 | 哪些支线正在进行或等待，最近达到什么里程碑，接下来需要什么？ |
-| 关键决策 | 谁确认了什么，理由、替代方案和影响是什么？从何时或哪个版本生效？ |
-| 知识、结论与证据 | 已获得哪些可用的思想、理论、方法和结论？它们受哪些条件限制，如何追溯？ |
-| 认知状态 | 人希望掌握哪些关键内容，已有何种观察证据，还需要什么？ |
-| 项目导航 | 当前入口、位置、维护者、运行环境和外部依赖在哪里？ |
+| Project definition | What problem are we solving? What are the scope, constraints, and success criteria? |
+| Technical approach | Which method is in use? Under what conditions does it apply? What are the steps and how will it be verified? |
+| Task status | Which assignments are active or waiting? What milestone have we reached? What comes next, and which work depends on an open question? |
+| Key decisions | Who confirmed what, for what reasons, and with what consequences? Which alternatives were considered? When or from which version does the decision apply? |
+| Knowledge, findings, and evidence | Which ideas, theories, methods, and findings can others use? What are their limits and where is the supporting evidence? |
+| Human learning | What does the participant want to understand or judge? What have they demonstrated, with what help, and what still needs attention? |
+| Project guide | Where are the current records, files, environments, and external dependencies? Who maintains them? |
 
-改变已确认的目标、核心路线或验收标准，须由人确认。相关角色说明变更依据、影响和待验证事项，确认后由对应维护者更新项目记录。并行工作先明确支线范围和共享文件的维护者。修改共享记录前读取当前内容和相关改动，有冲突时指出具体差异并协调。
+Changes to confirmed goals, the core approach, or acceptance criteria require human confirmation. The role proposing a change explains the evidence, the impact, and what still needs checking. After confirmation, the maintainer updates the relevant record.
 
-## 让产出可读、可查
+Before starting parallel work, agree on the scope of each assignment and who maintains shared files. Read the current record and recent changes before editing it. If changes conflict, identify the specific difference and coordinate with the maintainer.
 
-重要产出的开头说明本次问题、当前判断、主要依据和需要人决定的事项。后续内容给出复核入口、适用条件与限制，区分观察或验证结果、推断和待验证假设。引用持续变化的代码、配置、外部数据或文档时，给出足以定位当时内容的版本或标识。
+## Writing for verification
 
-反馈在相关对话中提出。指向具体材料和疑点，写清希望对方解释、补查或验证什么。答复改变后续执行依据或整体验收时，将已确认的结论和证据入口写回对应记录。常规问答可以留在对话里。
+Open a significant deliverable with the question, your judgment, its main supporting evidence, and any decision a person needs to make. Point readers to material they can check. State the applicable conditions and limits. Distinguish observations and verified results from inferences and hypotheses. When citing code, configurations, external data, or documents that can change, include a version or identifier that pins down what you used.
 
-## 重要产出与人工判断
+## Feedback and open concerns
 
-1. Execution 标出值得进一步核查的产出，给出自身判断与验证依据。其他角色也应对自己的产出作出判断，人可以指定任一产出进入复核。
-2. Review 根据目标、重要性和证据筛选产出，确定需要检查的问题。
-3. Understanding 沿实际产物解读条件和结论，明确希望人判断或跟进的部分。人据此给出判断或指示。
-4. Review 复核反馈与证据，列出仍未解决的问题，指出哪些产出或记录需要更新。
+Raise questions in the relevant chat. Identify the material, the specific concern, and what the other role should explain or check. Routine questions can stay there.
 
-任务进度与人的认知进度分别记录。复演和等级评估由项目按需启用。项目事先约定哪些人工判断是后续工作的前置条件。
+If an unresolved concern could change downstream work or an acceptance decision, flag it in the existing shared task status as soon as you identify it. Coordinate the entry with the record's maintainer. Include the affected item and version, the question and its evidence, the work or decision that depends on it, who owns the check, and what would resolve it. Keep the confirmed decision and its history visible while the check is open. Indicate which work depends on the answer and which can proceed in parallel.
+
+When evidence settles the question, link it and mark the concern resolved. If a check leaves a material uncertainty, keep the concern open and identify the next check and its owner. If the finding changes a basis for action or acceptance, follow the project's confirmation rules and update the affected records.
+
+## Selecting work for human review
+
+1. Each role assesses its own work and may nominate an item for review. Execution flags significant results with its judgment and verification evidence. A person can request review of any item.
+2. Review can also select a high-impact judgment from any role on its own initiative. It uses the project goals, downstream dependencies, and evidence to decide what warrants a closer check.
+3. Understanding walks through the actual material, explains its conditions and conclusions, and identifies the judgment or follow-up needed from a person. The person gives their judgment or direction.
+4. Review checks the feedback against the evidence, records open issues, and identifies the results or records that need updating.
+
+Track task progress and human learning separately. Projects choose when to use hands-on replay or proficiency levels. Agree in advance which human judgments are prerequisites for specific work.

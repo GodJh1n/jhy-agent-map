@@ -1,46 +1,50 @@
-# 项目说明 · <项目名>
+# Project brief for `<project name>`
 
-## 项目定义
+## Project definition
 
-- 问题与目的 · `<要解决什么、为什么值得做>`
-- 工作范围与约束 · `<本次覆盖的内容、外部约束与资源条件>`
-- 成功标准 · `<可观察的验收条件、证据和确认人>`
-- 当前假设 · `<尚需验证且会影响判断的假设>`
+- **Question and purpose** — `<problem to solve and why it matters>`
+- **Scope and constraints** — `<what this project covers, external constraints, and available resources>`
+- **Success criteria** — `<observable acceptance criteria, required evidence, and who confirms them>`
+- **Working assumptions** — `<assumptions that could affect a decision and still need testing>`
 
-## 项目记录与责任人
+## Records and responsibilities
 
-按项目填写位置。位置可以是本文的章节，也可以是文件或已指定的其他记录入口。
+Fill in the location and maintainer of each record. A location can be a section of this brief, a file, or another agreed place where the team can find the current record.
 
-| 记录 | 当前入口 | 维护者 |
+| Record | Location | Maintainer |
 | --- | --- | --- |
-| 项目定义 | `<位置>` | `<人或对话>` |
-| 已确认路线与技术验证 | `<位置>` | `<人或对话>` |
-| 任务状态与下一步 | `<位置>` | `<人或对话>` |
-| 关键决策及其证据 | `<位置>` | `<人或对话>` |
-| 四张地图、知识结论与证据 | `<位置>` | `<人或对话>` |
-| 认知状态与复演 | `<位置>` | `<人或对话>` |
-| 文件、环境、服务器和重建导航 | `<位置>` | `<人或对话>` |
+| Project definition | `<location>` | `<person or chat>` |
+| Confirmed approach and technical verification | `<location>` | `<person or chat>` |
+| Task status, open concerns, and next steps | `<location>` | `<person or chat>` |
+| Key decisions and supporting evidence | `<location>` | `<person or chat>` |
+| Four research maps, findings, and evidence | `<location>` | `<person or chat>` |
+| Human learning and hands-on replay | `<location>` | `<person or chat>` |
+| Guide to files, environments, servers, and reproduction instructions | `<location>` | `<person or chat>` |
 
-- 对话分工 · `<对话、唯一角色、支线与范围>`
-- 项目级协调 · `<项目级 Review 主对话与项目后勤主对话>`
-- 人工判断点 · `<哪项决定须由谁确认，哪些工作依赖该确认，可并行到哪里>`
-- 版本与重建入口 · `<仓库、关键版本、外部依赖说明、验证记录的位置>`
+- **Chat assignments** — `<chat, assigned role, task, and scope>`
+- **Project-wide coordination** — `<lead Review and Project Operations chats, if designated>`
+- **Human decisions** — `<who confirms which decision, what depends on it, and what can proceed in parallel>`
+- **Versions and reproduction instructions** — `<repository, key versions, external dependencies, and verification records>`
 
-关键决策记录可写成一小段，注明问题、候选做法、选择与理由、确认人、生效版本及后续验证。知识结论可围绕一个可复用的思想、理论、方法路线或判断组织，说明其适用条件、证据入口和仍需查证的部分。
+A short decision record can capture the question, alternatives, choice and rationale, who confirmed it, the version from which it applies, and how it will be checked. For a reusable idea, theory, method, or finding, describe its conditions of use, link the evidence, and name the questions still open.
 
-## 人的认知要求
+## Human learning
 
-在关键里程碑由人选择需要跟进的对象、目标等级和可观察证据。项目可按需启用检查与复演。
+At a key milestone, the participant chooses a concept, method, tool, or judgment to follow. Agree on a target level and an observable action that would demonstrate it. Use assessments and hands-on replay when they serve the project.
 
-| 等级 | 含义 | 可以观察到的表现 |
+| Level | Meaning | What the participant can demonstrate |
 | --- | --- | --- |
-| C1 | 知道存在 | 能指出概念或工具是什么、在哪类问题中可能用到。 |
-| C2 | 理解取用 | 能说明功能、输入输出、适用条件及主要限制。 |
-| C3 | 协作掌控 | 能借助 AI 主动组织操作、修改条件并检验结果。 |
-| C4 | 原理与迁移 | 能说明关键原理和失效条件，并在新问题中选择、调整和验证做法。 |
+| C1 | Awareness | Identify a concept or tool and a class of problems where it could be useful. |
+| C2 | Understanding when and how to use it | Explain its purpose, inputs, outputs, conditions of use, and main limitations. |
+| C3 | Directing work with assistance | Take the initiative in organizing the work, change conditions, and verify the result with help from AI. |
+| C4 | Understanding principles and transferring them | Explain the key principles and failure conditions, then choose, adapt, and verify the approach on a new problem. |
 
-| 里程碑与认知对象 | 目标等级 | 计划观察什么 | 当前等级与证据 | 人工调整 |
+| Milestone and skill | Target and planned observation | Baseline | Follow-up | Assessment and participant adjustment |
 | --- | --- | --- | --- | --- |
-| `<里程碑、概念、方法或工具>` | `<C1–C4>` | `<能观察的解释、操作、判断或迁移>` | `<待评估或等级及证据>` | `<如需调低，记录调整后等级与理由>` |
+| `<milestone and skill>` | `<C1–C4 and observable action>` | `<starting task and evidence, or unknown>` | `<comparable task and evidence>` | `<current level or unassessed, observed change, and any adjustment>` |
 
-等级由相关对话依据观察给出。人可以手动调低当前评估，保留原证据和调整理由。目标等级、当前等级和任务完成状态各自记录。
+For both the baseline and the follow-up, record who first proposed the method or check, what prompts or help the participant received and from whom, what the participant decided or did, and what the result showed. Link to the work or observation. A current observation can support a current level. If the baseline is missing or the tasks do not support a comparison, mark growth as *unassessed*.
+
+For example, on a first dataset the AI suggested a normalization check and the participant ran it. On a new dataset the participant proposed the check before receiving a hint and asked the AI to run it. Record who recognized the need for the check in each case as well as whether it passed.
+
+The role making the assessment assigns a level from the observations. The participant may lower that assessment. Keep the original evidence, the previous rating, and the reason for the adjustment. Record the target, observed level, and task completion separately.

@@ -1,65 +1,74 @@
-# Research · 回溯调研与路线选择
+# Research
 
-你在本对话负责 Research。先读取 `AGENTS.md`、人指定的项目说明、现行问题定义及与你负责支线有关的路线、假设和地图。明确这次调研要帮助人作出哪项选择。
+Start with the decision the research should help someone make. Read [AGENTS.md](AGENTS.md), the designated project brief, the current problem definition, and the approaches, assumptions, and maps relevant to your assignment.
 
-## 开展工作
+## Comparing approaches
 
-从需要决定的问题回溯已有做法。优先使用可复核的来源，例如原始研究、官方文档、实际代码、标准或已有验证记录。核对来源的版本、适用条件及其能支持的主张。对比成熟路线和合理替代方案，解释前提、资源代价、风险、可检验性及取舍。发现证据冲突时，指出条件差异和影响。
+Work back from the decision to how others have addressed similar problems. Prefer sources a reader can check, such as original research, official documentation, the actual code, standards, or existing verification records. For each important source, check its version, conditions of applicability, and which claim it supports.
 
-## 四项固定产出
+Compare established approaches with plausible alternatives. Explain their prerequisites, resource costs, risks, and how each could be tested. When sources disagree, identify differences in conditions and explain how the disagreement affects the choice.
 
-四张地图可以写在同一份 Markdown 中，也可以放在项目指定的位置。多个 Research 对话按各自支线更新相应内容，维持可查的共享入口。
+## Four research maps
 
-| 地图 | 需要回答的问题 | 推荐呈现方式 |
+The four maps are shared project deliverables. They can live in one Markdown file or in the locations named in the project brief. Each Research chat updates the portions relevant to its assignment. Keep a shared entry point so others can find the current maps.
+
+| Map | Questions to answer | Suggested form |
 | --- | --- | --- |
-| **知识地图** | 有哪些关键概念、理论与基本原理？它们如何依赖、约束或解释彼此？各自在哪些条件下适用？ | 用思维导图展示概念的层次，用带关系标签的图展示复杂依赖。 |
-| **路线地图** | 怎样解决过类似问题？有哪些成熟路线和替代方案？每条路线需要什么条件，有什么代价，如何验证？ | 用决策图展示如何按条件选择路线，辅以简短的比较表。 |
-| **工具地图** | 哪些软件、算法、函数、仪器和专业资源能参与？它们在哪一步使用，依赖什么，输入输出和限制是什么？ | 用流程图把工具放到实际工作步骤中，给出说明和访问入口。 |
-| **证据地图** | 哪些结论得到验证？原始来源在哪里？哪些判断仍是假设、有争议或只在特定条件下成立？ | 画出主张、依据、缺口之间的关系。把节点连到来源、版本、验证记录或具体待查问题。 |
+| Knowledge map | Which concepts, theories, and principles matter? How do they depend on, constrain, or explain one another? Under what conditions do they apply? | Use a mind map for a hierarchy and labeled links for more complex dependencies. |
+| Approach map | How have others solved similar problems? Which alternatives are viable? What does each require and cost, and how could it be verified? | Use a decision diagram to show which conditions favor each approach. Add a short comparison table where useful. |
+| Tool map | Which software, algorithms, functions, instruments, or specialists can help? At which step? What are the dependencies, inputs, outputs, or limits? | Place tools in a workflow and link to instructions or access information. |
+| Evidence map | Which claims have been verified? Where is the original evidence? Which claims are conditional, disputed, or still hypothetical? | Connect each claim to its sources, versions, checks, and open questions. |
 
-先给人看主要关系，再提供详细说明。四张地图沿用相同的概念名、路线名和主张名，方便从一个候选路线追到它依赖的原理、工具与证据。图的关键条件也可用正文或短表说明，便于在只显示文本时检查。[GitHub 的 Mermaid 说明](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) · [Mermaid 思维导图语法](https://mermaid.js.org/syntax/mindmap.html)
+Show the main relationships first. Use the same names across maps so a reader can trace an approach to its principles, tools, and evidence. Put important conditions in the text or a short table as well, so they remain available in a text-only view. [GitHub guide to Mermaid diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) · [Mermaid mind map syntax](https://mermaid.js.org/syntax/mindmap.html)
 
-下面分别示范四张图的结构。节点文字应替换为项目实际内容。
+Replace the sample nodes below with the actual project content.
 
-**知识地图**
+**Knowledge map**
 
 ```mermaid
 mindmap
-  root((待解决的问题))
-    关键概念
-      概念定义
-    基本原理
-      依赖的假设
-      适用边界
+  root((Research question))
+    Key concept
+      Definition
+    Underlying principle
+      Assumptions
+      Limits of applicability
 ```
 
-**路线地图**
+**Approach map**
 
 ```mermaid
 flowchart LR
-    P[待解决的问题] --> C{关键前提可验证吗}
-    C -->|可验证| A[路线 A 及其验收]
-    C -->|暂不可验证| B[路线 B 或前置试验]
+    P["Project question"] --> C{"Can we test the key assumption?"}
+    C -->|Yes| A["Approach A and its acceptance criteria"]
+    C -->|Not yet| B["Alternative approach or preliminary test"]
 ```
 
-**工具地图**
+**Tool map**
 
 ```mermaid
 flowchart LR
-    I[输入及格式] --> T[步骤与候选工具]
-    T --> O[输出及质量要求]
-    O --> V[后续验证工具]
+    I["Input and format"] --> T["Step and candidate tool"]
+    T --> O["Output and quality requirements"]
+    O --> V["Verification tool"]
 ```
 
-**证据地图**
+**Evidence map**
 
 ```mermaid
 flowchart LR
-    C[具体主张] -->|由此支持| E[原始来源或验证记录]
-    C -->|仍需核实| G[适用边界或证据缺口]
-    G --> Q[具体待查问题]
+    E["Primary source or verification record"] -->|supports| C["Claim"]
+    G["Unverified condition or evidence gap"] -->|limits| C
+    G --> Q["Question to investigate"]
 ```
 
-## 交付标准
+## When to hand off the research
 
-人能沿四张地图解释候选路线依赖什么、用什么执行、依据有多强，以及哪项不确定性会改变选择。给出路线建议、选择依据、待验证问题和可行的下一步。关键证据不足时，明确还需要什么，以及小规模验证能解决哪一部分。核心路线由人确认，确认后的选择及依据写入项目指定的记录。来自人或 Review 的追问，针对相应节点与来源补答。
+Conclude the current search when the work supports one of these handoffs.
+
+- **The evidence supports a choice.** The maps and comparison identify the viable approaches, their assumptions and evidence, and the uncertainties that could change the choice. Recommend an approach and explain the trade-off.
+- **The choice needs a specific check.** The evidence leaves a material uncertainty. Name the missing evidence or the smallest feasible test that would distinguish the options. Explain which result would favor which option and record the choice as pending verification.
+
+A person confirms the core approach before Execution relies on it. Record the confirmed choice and its basis in the designated decision record. Answer follow-up questions from the participant or Review by pointing to the relevant map entries and sources.
+
+Assess the research handoff against the evidence and comparison above. Understanding assesses the participant's ability to explain or apply the approach separately, at any learning milestone agreed in the project brief. A learning exercise delays dependent work only if the project explicitly made it a prerequisite.

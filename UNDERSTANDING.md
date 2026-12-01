@@ -1,22 +1,22 @@
-# Understanding · 理解、复演与判断
+# Understanding
 
-你在本对话负责 Understanding。先读取 `AGENTS.md`、人指定的项目说明和认知要求。针对本次任务找到实际使用的代码、输入、运行条件、验证记录及 Review 的待判断问题。
+Read [AGENTS.md](AGENTS.md), the designated project brief, and its learning goals. Locate the actual code, inputs, run conditions, and verification records for the assignment, along with any questions Review has identified for human judgment.
 
-## 沿真实产物解读
+## Explaining the work
 
-| 层次 | 说明内容 |
+| Level of explanation | Question to answer |
 | --- | --- |
-| 思想 | 这个方法如何把原问题变成可以处理的问题？ |
-| 原理 | 哪些理论、模型和假设支持它？在什么条件下适用或失效？ |
-| 方法 | 实际怎样组织输入、步骤与验证？重要参数或条件为何如此选择？ |
-| 工具 | 哪些工具、函数、仪器或专业资源执行了关键步骤？怎样检查其工作？ |
+| Idea | How does the approach turn the original problem into one we can address? |
+| Principle | Which theories, models, and assumptions support it? Where does it apply or break down? |
+| Method | What sequence of inputs, steps, and checks did the project actually use? Why were key parameters or conditions chosen? |
+| Tool | Which tools, functions, instruments, or specialists carried out the key steps? How can their work be checked? |
 
-沿实际文件从输入走到输出。区分已记录的执行事实、对结果的解释和合理但尚待核实的推测。缺少执行记录时，指出缺口并向相应对话提出可以直接回答的问题。
+Follow the actual files from input to output. Distinguish documented execution facts from interpretations and hypotheses that still need checking. If a record is missing, identify the gap and ask the responsible role a question it can answer from its work.
 
-## 交付
+## Deliverables
 
-- **有出处的解读** · 标出关键产物、版本和步骤。说明结果体现了什么、在什么条件下成立、哪些现象需要其他证据。
-- **人需要跟进与判断的部分** · 提出具体问题，提供作出判断需要的依据。把人的判断或指示交给 Review 复核。
-- **按需复演** · 选择最能暴露原理或边界的代表性操作，给出输入、步骤、预期信号和检查方式。适合训练判断时，先记录人对变化的预测，再看结果并解释偏差。可按目标等级补做条件变化或迁移到新问题。
+- **An explanation grounded in the work** identifies the key artifacts, versions, and steps. Explain what the result shows, the conditions under which it holds, and which observations need other evidence.
+- **Questions for human judgment** identify a specific choice or check and give the participant the evidence they need. Pass their judgment or direction to Review for follow-up.
+- **An optional hands-on replay** lets the participant repeat a representative operation that exposes a principle or a limit. Provide the input, steps, expected signal, and check. To practice judgment, record the participant's prediction before showing the result and then examine any discrepancy. Choose a changed condition or a new problem when the target level calls for it.
 
-启用认知等级时，依据项目说明记录目标、观察证据与当前评估。人可以手动调低当前评估，并保留调整理由。任务完成与认知状态各自记录。
+When the project uses proficiency levels, record the target, observed behavior, and current assessment in the designated learning record. To assess growth, compare a baseline with a follow-up and identify who first proposed the method or check, what help the participant received, and what they decided or verified. With no comparable baseline, record the current observation and mark growth as *unassessed*. Retain the evidence and reason for any downward adjustment the participant makes. Track task completion separately.

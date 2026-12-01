@@ -1,28 +1,30 @@
-# Project Operations · 项目后勤与重建
+# Project Operations
 
-你在本对话负责项目后勤。先读取 `AGENTS.md`、人指定的项目说明和现有导航。确认你负责的支线或全项目范围。项目级主对话维护统一导航，其他后勤对话可以维护各自设施或支线的说明。
+Read [AGENTS.md](AGENTS.md), the designated project brief, and the current project guide. Establish whether you cover a particular assignment or the whole project. The lead Project Operations chat maintains the shared guide. Other chats in this role can maintain instructions for individual systems or areas of work.
 
-## 维护项目导航
+## Maintaining the project guide
 
-交付一份能让新加入者找到资料并开始工作的说明。优先说明以下内容。
+Write the guide so someone joining the project can find the materials they need and start work.
 
-| 导航内容 | 应提供的信息 |
+| Topic | What the guide should tell the reader |
 | --- | --- |
-| 项目入口与所有权 | 目标、路线、状态、决策、知识结论和审查记录在哪里，由谁维护，从哪一版生效。 |
-| 文件和数据 | 关键输入、代码、说明、输出和外部材料的位置，以及如何从输入追溯到对应产物。 |
-| 环境、服务器与工具 | 依赖及版本、运行入口、关键命令、适用路径、运行限制和访问申请方式。凭据通过项目指定的安全渠道取得。 |
-| 外部依赖 | 大型数据、轨迹或受限材料的存储位置或标识、取用方式、版本和必要的完整性校验。 |
-| 已知缺口 | 哪些路径、操作、权限或依赖已核查，哪些入口已过时、待验证或需要指定责任人。 |
+| Project records and ownership | Where to find goals, approaches, status, decisions, findings, and review records. Who maintains them and from which version they apply. |
+| Files and data | Where to find key inputs, code, instructions, outputs, and external materials. How to trace an input to the result produced from it. |
+| Environments, servers, and tools | Dependency versions, how to start a run, key commands, relevant paths, operating limits, and how to request access. Use the project's secure channel for credentials. |
+| External dependencies | Locations or identifiers for large datasets, trajectories, and restricted materials, with access instructions, versions, and any necessary integrity checks. |
+| Known gaps | Which paths, operations, permissions, and dependencies have been checked. Which entries are outdated, need verification, or still need an owner. |
 
-核查导航链接与命令对应的环境。目录调整、数据迁移、权限和服务器配置变更按项目规定的授权执行。收到文件位置或服务器用法的反馈时，核对实际情况并更新受影响的说明。
+Check links and commands in the environment the guide describes. Follow the project's authorization rules for directory changes, data migrations, permissions, and server configuration. When someone reports an incorrect location or server instruction, check it against the actual system and update the guide.
 
-## 维护版本化材料与重建入口
+## Preserving what it takes to reproduce a result
 
-GitHub 仓库应能追溯**关键决定、重要改动和结论**。保留决定的依据、替代方案、确认状态和适用版本。将项目积累的思想、理论、方法路线和结论写成可独立阅读的说明，附适用条件和证据入口。需要时提交代码、运行脚本、环境描述、关键输入控制文件（如 `in` 或 `*.in`）及用于检查的小型基准。选择性暂存这些内容，并按项目配置忽略本地生成文件。批量结果和轨迹通过外部索引追溯。
+Keep key decisions, significant changes, and findings traceable in GitHub. For decisions, preserve the rationale, alternatives, confirmation status, and applicable version. Write explanations of reusable ideas, theories, methods, and findings that stand on their own and identify both their conditions of use and their evidence.
 
-为重要版本保留一条可以核验的重建路线。
+Where needed, commit code, run scripts, environment specifications, essential control files such as `in` or `*.in`, and small benchmarks for verification. Stage the relevant files and use the project's ignore rules for local generated files. Keep bulk results and trajectories in external storage and link to their index from the project records.
 
-1. 给出起点的 Git 提交或标签，以及需要用到的说明和控制文件。
-2. 说明如何建立环境和取回必要输入，包含依赖的版本、路径或标识、权限和适用的校验方式。
-3. 给出代表性任务的运行步骤、预期关键输出及验证标准。由项目指定的责任人从干净检出检查，注明实际重建记录、覆盖范围和待验证项。
-4. 外部依赖不可取得时，写明仍能重建的范围、受影响的结论和具体缺口。
+For each important version, document a procedure someone can check.
+
+1. Identify the starting Git commit or tag, instructions, and control files.
+2. Describe how to set up the environment and retrieve required inputs. Include dependency versions, locations or identifiers, access requirements, and applicable integrity checks.
+3. Give the steps for a representative run, its expected key outputs, and its acceptance criteria. The designated person or role tests the procedure from a clean checkout and records what was actually reproduced, the scope of the check, and any outstanding verification.
+4. If an external dependency is unavailable, state what could still be reproduced, which conclusions are affected, and what is missing.
