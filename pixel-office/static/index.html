@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f38">
+  <title>对话办公室 · Codex</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="bar">
+      <div class="brand"><canvas id="brand-art" width="32" height="32" aria-hidden="true"></canvas><strong>对话办公室</strong><span>Codex</span></div>
+      <div class="project-switch" id="project-switch">
+        <button type="button" id="project-trigger" class="project-trigger" aria-label="切换项目" aria-describedby="switch-name"
+                aria-haspopup="dialog" aria-controls="project-panel" aria-expanded="false" disabled>
+          <span class="switch-tile" data-icon="layers" aria-hidden="true"></span>
+          <span class="switch-copy"><small id="switch-label">切换项目</small><strong id="switch-name">载入中…</strong></span>
+          <span class="switch-chevron" data-icon="down" aria-hidden="true"></span>
+        </button>
+        <section id="project-panel" class="project-panel" role="dialog" aria-labelledby="picker-title" tabindex="-1" hidden>
+          <div class="project-search">
+            <span data-icon="search" aria-hidden="true"></span>
+            <input type="text" id="project-query" role="combobox" aria-label="搜索项目名称或目录" aria-controls="project-options"
+                   aria-expanded="false" aria-autocomplete="list" placeholder="搜索项目名称或目录" autocomplete="off" spellcheck="false">
+            <button type="button" id="project-clear" aria-label="清除项目搜索" hidden><span data-icon="close"></span></button>
+          </div>
+          <div class="project-list-head"><h2 id="picker-title">本机项目</h2><span id="project-count" role="status"></span></div>
+          <ul id="project-options" class="project-options" role="listbox" aria-labelledby="picker-title"></ul>
+          <p id="project-empty" class="project-empty" role="status" hidden>没有匹配的项目</p>
+          <div class="project-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 进入</span><span><kbd>Esc</kbd> 收起</span></div>
+        </section>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-text"><p class="eyebrow"><i></i>项目办公室</p><h1 id="project-name">载入办公室…</h1><p class="root-line"><span data-icon="folder"></span><span id="office-root"></span></p></div>
+      <div class="hero-actions"><span id="repo-action"></span><button id="settings" class="btn" disabled><span data-icon="settings"></span>办公室设置</button></div>
+    </section>
+    <div id="source-warning" class="warning" role="status" hidden></div>
+    <div id="navigation" class="warning" hidden><span role="status" id="navigation-message"></span> <button type="button" id="retry-project" class="text-btn" hidden>重试切换</button></div>
+    <section id="metrics" class="metrics" aria-label="办公室概览"></section>
+    <div id="workspace" class="workspace" hidden>
+      <section class="board panel" aria-labelledby="board-title">
+        <div class="panel-head board-head"><div class="heading"><span class="head-icon" data-icon="floor"></span><h2 id="board-title">办公室平面图</h2><span id="zone-count" class="muted"></span></div>
+          <div class="view-switch" role="group" aria-label="办公室视图"><button id="view-plan" aria-pressed="true"><span data-icon="floor"></span>平面图</button><button id="view-studio" aria-pressed="false"><span data-icon="window"></span>全景工坊</button></div>
+        </div>
+        <div class="scene-viewport"><div id="floor" class="floor"></div></div>
+        <p class="pan-hint">左右滑动可查看整间工坊。</p>
+        <div class="map-foot"><span data-icon="hand"></span>拖动对话可入驻或换岗，点击职责名称可查看产出目录。</div>
+      </section>
+      <aside class="rail">
+        <section class="panel attention" aria-labelledby="attention-title">
+          <div class="panel-head"><div class="heading"><span class="head-icon" data-icon="flag"></span><h2 id="attention-title">待你处理</h2></div><span id="attention-count" class="count"></span></div>
+          <div class="attention-tools"><div class="view-switch" role="group" aria-label="待办范围"><button id="scope-local" aria-pressed="true">本办公室</button><button id="scope-all" aria-pressed="false">所有办公室</button></div><p id="scope-note" hidden>汇总本机已保存的人工待办。</p></div>
+          <div id="attention-list"></div>
+        </section>
+        <section class="panel lobby" id="lobby" aria-labelledby="lobby-title">
+          <div class="panel-head"><div class="heading"><span class="head-icon" data-icon="chats"></span><h2 id="lobby-title">未入驻对话</h2></div><span id="lobby-count" class="count"></span></div>
+          <div class="search"><span data-icon="search"></span><input type="search" id="search" aria-label="搜索未入驻对话" placeholder="搜索对话名称或 ID"></div>
+          <div id="lobby-list"></div>
+          <p class="lobby-foot">将职员拖回此处可移出工位。</p>
+        </section>
+      </aside>
+    </div>
+    <footer class="source"><div><i id="sync-dot"></i><strong id="sync-mode">连接本机</strong><span id="sync-time"></span></div><button id="refresh" class="text-btn"><span data-icon="refresh"></span>立即同步</button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="icon-btn" aria-label="关闭"><span data-icon="close"></span></button></div><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <template id="project-option-template">
+    <li class="project-option" role="option">
+      <span class="project-folder" aria-hidden="true"></span>
+      <span class="project-option-copy"><strong></strong><small class="project-path"><bdi dir="ltr"></bdi></small></span>
+      <span class="project-current" hidden>当前</span><span class="project-loading" hidden>进入中</span>
+    </li>
+  </template>
+</body>
+</html>

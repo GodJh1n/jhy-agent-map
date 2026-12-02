@@ -4,6 +4,10 @@ Use these Markdown guides to organize work across people, AI chats, and tools. P
 
 Alongside the results and the evidence behind them, a project can track what people learn to do with help from AI, tools, and specialists. That might mean finding another viable approach, explaining a trade-off, organizing a check, or adapting a method to a new problem.
 
+## Pixel Office · 像素办公室
+
+Browse your local Codex projects as a pixel-art office. Switch between the floor plan and the open studio, assign chats to desks, and see which projects need your attention. Try it with fictional data by running `python3 pixel-office/serve.py --demo` from the repository root, then open `http://127.0.0.1:8765/`. [源码与中文使用说明](pixel-office/README.md)
+
 ## Start a project
 
 1. Copy [AGENTS.md](AGENTS.md) and the six role guides into the project. Use the [project brief template](PROJECT-TEMPLATE.md) to record the goals, where the project records live, and who maintains them. Several records can share a file.
