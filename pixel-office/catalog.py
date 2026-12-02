@@ -76,6 +76,23 @@ def registry(db):
     return [projects[key] for key in ordered], assignments
 
 
+def read_registry(path):
+    try:
+        with closing(readonly(path)) as db:
+            db.execute("BEGIN")
+            return registry(db)
+    except sqlite3.OperationalError as exc:
+        kind = getattr(exc, "sqlite_errorname", "")
+        if not path.exists():
+            raise CatalogError("找不到项目设置库，请检查 --codex-home 目录") from exc
+        if kind.startswith("SQLITE_CANTOPEN"):
+            raise CatalogError("无法打开项目设置库，请检查 --codex-home 目录及文件读取权限") from exc
+        if kind.startswith(("SQLITE_BUSY", "SQLITE_LOCKED")) or str(exc) in (
+                "database is locked", "database table is locked"):
+            raise CatalogError("项目设置库正忙，请稍后重试同步") from exc
+        raise
+
+
 def valid_thread_id(value):
     try:
         return isinstance(value, str) and str(UUID(value)) == value
@@ -92,43 +109,40 @@ def capture_with_archives(home, seated_ids):
     """Read bounded labels inside SQLite, then recheck the registry across the two files."""
     candidates = [(int(p.stem.split("_")[1]), p) for p in home.glob("state_*.sqlite")
                   if re.fullmatch(r"state_\d+", p.stem)]
-    if not candidates:
-        raise CatalogError("缺少本机线程索引")
-    index = max(candidates)[1]
+    settings = home / ".codex-global-state.sqlite"
     for _ in range(2):
-        with closing(readonly(home / ".codex-global-state.sqlite")) as settings:
-            settings.execute("BEGIN")
-            projects, assignments = registry(settings)
-            settings.commit()
-            threads, unresolved, archived_seats = [], [], set()
-            with closing(readonly(index)) as db:
-                db.execute("BEGIN")
-                columns = {row[1] for row in db.execute("PRAGMA table_info(threads)")}
-                if not {"id", "name", "title", "archived"} <= columns:
-                    raise CatalogError("线程索引缺少已验证的元数据字段")
-                for thread_id, project_id in sorted(assignments.items()):
-                    ref = {"hostId": "local", "threadId": thread_id, "projectId": project_id}
-                    row = db.execute("""
-                        SELECT CASE WHEN length(t)>80 THEN substr(t,1,79)||'…' ELSE t END, archived
-                        FROM (SELECT COALESCE(NULLIF(name,''),title,'') AS t, archived
-                              FROM threads WHERE id=?)
-                    """, (thread_id,)).fetchone()
-                    if row is None:
-                        unresolved.append(ref)
-                    elif row[1] in (0, 1) and isinstance(row[0], str):
-                        threads.append({**ref, "title": row[0], "archived": bool(row[1])})
-                    else:
-                        raise CatalogError("聊天标题或归档位格式已变化")
-                # A removed assignment grants no access to the title. A positive archive
-                # bit is sufficient to release a previously registered local seat.
-                for tid in set(seated_ids).difference(assignments):
-                    row = db.execute("SELECT archived FROM threads WHERE id=?", (tid,)).fetchone()
-                    if row and row[0] == 1:
-                        archived_seats.add(tid)
-            settings.execute("BEGIN")
-            if (projects, assignments) == registry(settings):
-                return {"schemaVersion": 1, "capturedAt": now(), "source": index.name,
-                        "projects": projects, "threads": threads, "unindexed": unresolved}, archived_seats
+        projects, assignments = read_registry(settings)
+        if not candidates:
+            raise CatalogError("缺少本机线程索引")
+        index = max(candidates)[1]
+        threads, unresolved, archived_seats = [], [], set()
+        with closing(readonly(index)) as db:
+            db.execute("BEGIN")
+            columns = {row[1] for row in db.execute("PRAGMA table_info(threads)")}
+            if not {"id", "name", "title", "archived"} <= columns:
+                raise CatalogError("线程索引缺少已验证的元数据字段")
+            for thread_id, project_id in sorted(assignments.items()):
+                ref = {"hostId": "local", "threadId": thread_id, "projectId": project_id}
+                row = db.execute("""
+                    SELECT CASE WHEN length(t)>80 THEN substr(t,1,79)||'…' ELSE t END, archived
+                    FROM (SELECT COALESCE(NULLIF(name,''),title,'') AS t, archived
+                          FROM threads WHERE id=?)
+                """, (thread_id,)).fetchone()
+                if row is None:
+                    unresolved.append(ref)
+                elif row[1] in (0, 1) and isinstance(row[0], str):
+                    threads.append({**ref, "title": row[0], "archived": bool(row[1])})
+                else:
+                    raise CatalogError("聊天标题或归档位格式已变化")
+            # A removed assignment grants no access to the title. A positive archive
+            # bit is sufficient to release a previously registered local seat.
+            for tid in set(seated_ids).difference(assignments):
+                row = db.execute("SELECT archived FROM threads WHERE id=?", (tid,)).fetchone()
+                if row and row[0] == 1:
+                    archived_seats.add(tid)
+        if (projects, assignments) == read_registry(settings):
+            return {"schemaVersion": 1, "capturedAt": now(), "source": index.name,
+                    "projects": projects, "threads": threads, "unindexed": unresolved}, archived_seats
     raise CatalogError("采集期间项目归属持续变化，请重新同步")
 
 

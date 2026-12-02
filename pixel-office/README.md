@@ -50,4 +50,6 @@ python3 -B serve.py
 
 在本目录运行 `python3 -B -m unittest discover -s tests -v`。测试需要本机 Git，仅使用临时生成的数据。
 
+公开版代码、测试或工作流发生改动时，GitHub Actions 会在 Ubuntu 上运行同一套测试。[Linux 测试记录](https://github.com/GodJh1n/jhy-agent-map/actions/workflows/pixel-office-linux.yml)
+
 全景背景是为本项目生成的空工坊图，六张人物图集保留上游署名与许可。详细来源见[素材说明](CREDITS.md)。

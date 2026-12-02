@@ -261,7 +261,10 @@ class Office:
                        for t in self.index.values() if t["projectId"] == pid and not t["archived"]]
             result["office"] = {
                 "id": pid, "name": project["name"], "root": root, "config": config, "roles": roles,
-                "threads": threads, "repository": repository([] if self.demo else project["roots"], config["github"]),
+                "threads": threads,
                 "unindexed": sum(t["projectId"] == pid for t in snap["unindexed"]),
             }
-            return result
+            roots = () if self.demo else tuple(project["roots"])
+            override = config["github"]
+        result["office"]["repository"] = repository(roots, override)
+        return result
