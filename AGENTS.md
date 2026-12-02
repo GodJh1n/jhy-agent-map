@@ -3,8 +3,24 @@
 ## Starting work
 
 - Read the project brief and the role guide named by the person assigning the work. Check the goals, approach, status, and acceptance criteria relevant to your assignment. Ask for clarification if your role or scope is unclear.
-- Each chat has one role. Several chats can take different assignments within the same role. Analyze the problem, make evidence-based judgments, and deliver the work within your remit. Address a specific question or recommendation to the appropriate role when work crosses that boundary.
-- The project brief identifies the authoritative records and their maintainers. Each project chooses its own layout. Use chat history as a lead. Before relying on an approach or finding, check its confirmation status and applicable version in the project records.
+- Each chat has one role at a time. Several chats can take different assignments within the same role. If a person reassigns a chat, record the new scope and give the new assignment in that chat. Subsequent work goes in the new role's folder. Earlier work stays with its producing role.
+- Exercise judgment within the assigned scope. When an issue crosses role boundaries, address a specific question to the responsible role and link its evidence in the shared task record.
+- The project brief identifies the authoritative records and their maintainers. Use chat history as a lead. Before relying on an approach or finding, check its confirmation status and applicable version in the project records.
+
+## Role output folders
+
+All six paths are relative to the project root identified in the brief. Each role owns one fixed folder for its deliverables.
+
+| Role | Output folder |
+| --- | --- |
+| Ideation | [ideation/](ideation/) |
+| Research | [research/](research/) |
+| Execution | [execution/](execution/) |
+| Understanding | [understanding/](understanding/) |
+| Review | [review/](review/) |
+| Project Operations | [project-operations/](project-operations/) |
+
+Chats sharing a role can organize work by assignment inside that folder. Link to another role's evidence at its original path and version. For code or data with an established location, keep a versioned reference in the producing role's folder. Shared project records are updated by their designated maintainers.
 
 ## Project records
 
@@ -21,6 +37,14 @@
 Changes to confirmed goals, the core approach, or acceptance criteria require human confirmation. The role proposing a change explains the evidence, the impact, and what still needs checking. After confirmation, the maintainer updates the relevant record.
 
 Before starting parallel work, agree on the scope of each assignment and who maintains shared files. Read the current record and recent changes before editing it. If changes conflict, identify the specific difference and coordinate with the maintainer.
+
+## Handing work to the next role
+
+Use one row in the existing task status for each item another person or chat will act on. Record the task and its agreed scope, the input and evidence links with their versions, the latest result and who checked it, the next owner and action, and the criterion for closing the item. Name the particular chat or assignment if several share a role. Track a proposed expansion separately from a fix already covered by an acceptance criterion.
+
+At handoff, the producing role supplies its evidence and identifies the next action. The status maintainer updates the row. The receiver can start with the row and follow its links without asking the participant to relay the conversation. An independent verdict belongs to the version examined. When a later version passes the producer's self-check, record that result and identify any affected checks still awaiting Review.
+
+When someone needs to make a decision, state the question, who should answer, and what depends on it. A project board can show the assignment, next owner, and evidence link from this same record. Show a human action when a specific person needs to act. Report software activity from its own source and label it unknown when that source is unavailable.
 
 ## Writing for verification
 

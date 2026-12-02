@@ -3,23 +3,26 @@
 ## Project definition
 
 - **Question and purpose** — `<problem to solve and why it matters>`
+- **Project root** — `<repository-relative path to the directory containing this brief>`. All role output paths below start here.
 - **Scope and constraints** — `<what this project covers, external constraints, and available resources>`
 - **Success criteria** — `<observable acceptance criteria, required evidence, and who confirms them>`
 - **Working assumptions** — `<assumptions that could affect a decision and still need testing>`
 
 ## Records and responsibilities
 
-Fill in the location and maintainer of each record. A location can be a section of this brief, a file, or another agreed place where the team can find the current record.
+Name the maintainers of the shared records and the people or chats responsible for each assignment. When multiple roles contribute to a decision, the decision record links to each role's evidence.
 
 | Record | Location | Maintainer |
 | --- | --- | --- |
-| Project definition | `<location>` | `<person or chat>` |
-| Confirmed approach and technical verification | `<location>` | `<person or chat>` |
-| Task status, open concerns, and next steps | `<location>` | `<person or chat>` |
-| Key decisions and supporting evidence | `<location>` | `<person or chat>` |
-| Four research maps, findings, and evidence | `<location>` | `<person or chat>` |
-| Human learning and hands-on replay | `<location>` | `<person or chat>` |
-| Guide to files, environments, servers, and reproduction instructions | `<location>` | `<person or chat>` |
+| Confirmed project definition | [Project definition](#project-definition) | `<person or chat>` |
+| Task status, open concerns, and next steps | [Current tasks and handoffs](#current-tasks-and-handoffs) | `<status maintainer>` |
+| Confirmed approach and key decisions | `<shared decision record and links to supporting evidence>` | `<maintainer and person who confirms decisions>` |
+| Ideation proposals, sketches, and questions | [ideation/](ideation/) | `<Ideation owner>` |
+| Research maps, comparisons, and source evidence | [research/](research/) | `<Research owner>` |
+| Execution deliverables, runs, and self-checks | [execution/](execution/) | `<Execution owner>` |
+| Understanding walkthroughs, replay, and learning observations | [understanding/](understanding/) | `<Understanding owner when needed>` |
+| Review findings and independent verification | [review/](review/) | `<Review owner>` |
+| Project Operations guide, startup, restart, and reproduction records | [project-operations/](project-operations/) | `<Project Operations owner>` |
 
 - **Chat assignments** — `<chat, assigned role, task, and scope>`
 - **Project-wide coordination** — `<lead Review and Project Operations chats, if designated>`
@@ -27,6 +30,18 @@ Fill in the location and maintainer of each record. A location can be a section 
 - **Versions and reproduction instructions** — `<repository, key versions, external dependencies, and verification records>`
 
 A short decision record can capture the question, alternatives, choice and rationale, who confirmed it, the version from which it applies, and how it will be checked. For a reusable idea, theory, method, or finding, describe its conditions of use, link the evidence, and name the questions still open.
+
+## Current tasks and handoffs
+
+Use one row per item that needs action. Replace the illustrative row with the project's actual tasks, links, and version identifiers. If the project already has a task tracker, keep the rows there and put its location and maintainer in the table above.
+
+| Task and agreed scope | Versioned inputs and evidence | Latest result | Next owner and action | Close when |
+| --- | --- | --- | --- | --- |
+| Office example. Save a note to the project shown after a failed switch. | Original finding in `review/switch-v1.md`. Candidate tag `office-v2` and self-check in `execution/switch-v2.md`. | Review found a wrong-project write on v1. Execution's self-check passed on v2. | Review reruns the failed switch on `office-v2` and inspects both projects' stored notes. | The displayed project receives the note and the other project's note retains its original value. Review records the verdict for v2. |
+
+The status maintainer updates the row when new evidence or an independent verdict arrives. In this example, adding an inbox across all projects would be a separate proposal for the project owner to decide. Where a person needs to act, include the exact question and the work that depends on the answer.
+
+To try this workflow, use one real handoff. Check whether the receiver found the correct revision from the row, whether the participant had to forward any material, and whether the updated row makes the next action clear.
 
 ## Human learning
 

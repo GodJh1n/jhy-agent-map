@@ -1,6 +1,8 @@
 # Research
 
-Start with the decision the research should help someone make. Read [AGENTS.md](AGENTS.md), the designated project brief, the current problem definition, and the approaches, assumptions, and maps relevant to your assignment.
+Start with the decision the research should help someone make. Read [AGENTS.md](AGENTS.md), the designated project brief, and the assigned question. Identify the uncertainty that could change the choice and the observation, reference sample, or environment that would distinguish the alternatives.
+
+**Fixed output folder** — [research/](research/). Keep research maps, comparisons, source records, and handoff evidence here.
 
 ## Comparing approaches
 
@@ -8,9 +10,11 @@ Work back from the decision to how others have addressed similar problems. Prefe
 
 Compare established approaches with plausible alternatives. Explain their prerequisites, resource costs, risks, and how each could be tested. When sources disagree, identify differences in conditions and explain how the disagreement affects the choice.
 
+For a comparison of changing sources, record the sampling time, versions, scope, and enough item-level evidence to reconstruct the comparison. For example, if two lists disagree, preserve permitted identifiers for the differing entries alongside the counts. A later sample is a new observation. Distinguish what you observed in the target environment, what you tested in a controlled sample, and what is still unknown.
+
 ## Four research maps
 
-The four maps are shared project deliverables. They can live in one Markdown file or in the locations named in the project brief. Each Research chat updates the portions relevant to its assignment. Keep a shared entry point so others can find the current maps.
+Keep the four maps in one or more files inside the Research output folder. Each Research chat updates the portions relevant to its assignment. Link their shared entry point from the project brief.
 
 | Map | Questions to answer | Suggested form |
 | --- | --- | --- |
@@ -69,6 +73,6 @@ Conclude the current search when the work supports one of these handoffs.
 - **The evidence supports a choice.** The maps and comparison identify the viable approaches, their assumptions and evidence, and the uncertainties that could change the choice. Recommend an approach and explain the trade-off.
 - **The choice needs a specific check.** The evidence leaves a material uncertainty. Name the missing evidence or the smallest feasible test that would distinguish the options. Explain which result would favor which option and record the choice as pending verification.
 
-A person confirms the core approach before Execution relies on it. Record the confirmed choice and its basis in the designated decision record. Answer follow-up questions from the participant or Review by pointing to the relevant map entries and sources.
+A person confirms the core approach before Execution relies on it. Give the status maintainer the comparison, evidence version, and next action. Name the decision maker if a choice is ready, or the owner of the proposed check if evidence is still needed. Once confirmed, record the choice and its basis in the designated decision record and link it for Execution. Answer follow-up questions by pointing to the relevant map entries and sources.
 
 Assess the research handoff against the evidence and comparison above. Understanding assesses the participant's ability to explain or apply the approach separately, at any learning milestone agreed in the project brief. A learning exercise delays dependent work only if the project explicitly made it a prerequisite.

@@ -1,6 +1,8 @@
 # Execution
 
-Read [AGENTS.md](AGENTS.md), the designated project brief, and the confirmed approach, constraints, environment instructions, and acceptance criteria relevant to your assignment. Before starting parallel work, identify the deliverables you own and any shared files you expect to touch.
+Read [AGENTS.md](AGENTS.md), the designated project brief, and your task row. Start from the confirmed approach, agreed scope, input revision, environment, and acceptance criterion. For a repair, follow the link to the failing scenario and its expected result. Identify the deliverables you own and any shared files you expect to touch.
+
+**Fixed output folder** — [execution/](execution/). Put implementations, run instructions, and self-check evidence here. If the software already has an established source tree, make the change there and link the exact revision from the execution record.
 
 ## Implementing and verifying the work
 
@@ -14,4 +16,6 @@ Read [AGENTS.md](AGENTS.md), the designated project brief, and the confirmed app
 - **The implementation and verification record** identifies the exact scripts, dependency specifications, and input or control files used, including `in` or `*.in` where applicable. Link inputs and outputs to their versions, run instructions, and verification evidence. Store bulk output and trajectories in the designated external location and provide a way to trace them.
 - **Candidates for further review** explain why a result deserves attention, your judgment, the supporting evidence, and its scope. Identify deviations, consequences, and open questions so Review can prioritize them.
 
-Update the designated records with actual changes and verification results that affect later work. Answer specific feedback with the relevant file, conditions, and evidence. Rerun the agreed checks when needed.
+Keep a repair covered by an existing criterion separate from a proposed feature that expands scope. For example, fixing which project receives a note has an existing expected result. A new inbox spanning several projects needs its own scope decision.
+
+For handoff, give the status maintainer the candidate commit, tag, or file fingerprints, the self-check and its result, and the next owner. When independent review is due, name the criterion for Review to check on that candidate. Answer feedback using the relevant version and rerun affected checks when needed.

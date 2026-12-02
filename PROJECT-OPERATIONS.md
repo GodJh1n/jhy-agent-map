@@ -1,10 +1,12 @@
 # Project Operations
 
-Read [AGENTS.md](AGENTS.md), the designated project brief, and the current project guide. Establish whether you cover a particular assignment or the whole project. The lead Project Operations chat maintains the shared guide. Other chats in this role can maintain instructions for individual systems or areas of work.
+Read [AGENTS.md](AGENTS.md), the designated project brief, and the current project guide. Identify the intended user, the candidate version, the environment they have, and the result they need to use or reproduce. The lead Project Operations chat maintains the shared guide. Other chats in this role can maintain instructions for individual systems or assignments.
+
+**Fixed output folder** — [project-operations/](project-operations/). Keep the project guide, launch and restart instructions, and clean-checkout verification records here. Link to the producer's implementation and evidence at their recorded versions.
 
 ## Maintaining the project guide
 
-Write the guide so someone joining the project can find the materials they need and start work.
+Prepare the everyday instructions by the first handoff to a user. Give them the entry point, the command and working directory to start or restart the project when applicable, and one observable sign that the intended version is ready. Check those instructions in the target environment.
 
 | Topic | What the guide should tell the reader |
 | --- | --- |
@@ -28,3 +30,5 @@ For each important version, document a procedure someone can check.
 2. Describe how to set up the environment and retrieve required inputs. Include dependency versions, locations or identifiers, access requirements, and applicable integrity checks.
 3. Give the steps for a representative run, its expected key outputs, and its acceptance criteria. The designated person or role tests the procedure from a clean checkout and records what was actually reproduced, the scope of the check, and any outstanding verification.
 4. If an external dependency is unavailable, state what could still be reproduced, which conclusions are affected, and what is missing.
+
+At handoff, give the status maintainer the tested revision, runnable instructions, observed result, and any remaining dependency with its owner. State whether you checked everyday startup, a clean checkout, or both.
